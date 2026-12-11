@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sigga Hannesdóttir</title>
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* GENERAL */
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+}
+
+/* HEADER */
+
+header {
+    margin-bottom: 13px;
+}
+
+header h1 {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* MAIN IMAGE */
+
+.main-image {
+    width: 100%;
+    height: 75vh;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.main-image > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease;
+}
+
+/* NAVIGATION ARROWS */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #111;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 20;
+}
+
+.main-image:hover .arrow {
+    opacity: 1;
+}
+
+.arrow-left {
+    left: 10px;
+}
+
+.arrow-right {
+    right: 10px;
+}
+
+/* SCATTERED THUMBNAIL OVERLAY */
+
+.gallery {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.gallery img {
+    position: absolute;
+    object-fit: cover;
+    cursor: pointer;
+    opacity: 0.5;
+    pointer-events: auto;
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* INDIVIDUAL THUMBNAIL POSITIONS */
+
+.gallery img:nth-child(1) {
+    width: 130px;
+    height: 85px;
+    top: 8%;
+    left: 5%;
+    transform: rotate(-5deg);
+}
+
+.gallery img:nth-child(2) {
+    width: 75px;
+    height: 110px;
+    top: 35%;
+    left: 20%;
+    transform: rotate(4deg);
+}
+
+.gallery img:nth-child(3) {
+    width: 120px;
+    height: 85px;
+    top: 12%;
+    right: 25%;
+    transform: rotate(-3deg);
+}
+
+.gallery img:nth-child(4) {
+    width: 85px;
+    height: 115px;
+    top: 55%;
+    right: 8%;
+    transform: rotate(5deg);
+}
+
+.gallery img:nth-child(5) {
+    width: 145px;
+    height: 100px;
+    bottom: 8%;
+    left: 8%;
+    transform: rotate(3deg);
+}
+
+.gallery img:nth-child(6) {
+    width: 75px;
+    height: 105px;
+    bottom: 12%;
+    left: 43%;
+    transform: rotate(-5deg);
+}
+
+.gallery img:nth-child(7) {
+    width: 125px;
+    height: 80px;
+    top: 65%;
+    right: 27%;
+    transform: rotate(4deg);
+}
+
+.gallery img:nth-child(8) {
+    width: 100px;
+    height: 90px;
+    top: 10%;
+    right: 5%;
+    transform: rotate(-3deg);
+}
+
+/* HOVER + ACTIVE */
+
+.gallery img:hover {
+    opacity: 1;
+    transform: rotate(0deg) scale(1.12);
+    z-index: 10;
+}
+
+.gallery img.active {
+    opacity: 1;
+    z-index: 6;
+}
+
+/* IMAGE TITLE */
+
+.image-title {
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 30px;
+    }
+
+    .main-image {
+        height: 65vh;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        margin-bottom: 10px;
+    }
+
+    header h1 {
+        font-size: 10px;
+    }
+
+    .main-image {
+        height: 55vh;
+        min-height: 350px;
+        max-height: 450px;
+        margin-bottom: 15px;
+    }
+
+    .image-title {
+        font-size: 10px;
+        margin-bottom: 15px;
+    }
+
+    .gallery img:nth-child(1) {
+        width: 85px;
+        height: 60px;
+        top: 5%;
+        left: 2%;
+    }
+
+    .gallery img:nth-child(2) {
+        width: 55px;
+        height: 80px;
+        top: 35%;
+        left: 12%;
+    }
+
+    .gallery img:nth-child(3) {
+        width: 85px;
+        height: 60px;
+        top: 8%;
+        right: 25%;
+    }
+
+    .gallery img:nth-child(4) {
+        width: 60px;
+        height: 85px;
+        top: 55%;
+        right: 3%;
+    }
+
+    .gallery img:nth-child(5) {
+        width: 100px;
+        height: 70px;
+        bottom: 5%;
+        left: 3%;
+    }
+
+    .gallery img:nth-child(6) {
+        width: 70px;
+        height: 75px;
+        bottom: 10%;
+        left: 43%;
+    }
+
+    .gallery img:nth-child(7) {
+        width: 85px;
+        height: 55px;
+        top: 65%;
+        right: 25%;
+    }
+
+    .gallery img:nth-child(8) {
+        width: 70px;
+        height: 65px;
+        top: 25%;
+        right: 3%;
+    }
+
+    .arrow {
+        opacity: 1;
+        font-size: 22px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 300px) {
+
+    .main-image {
+        height: 45vh;
+        min-height: 300px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>
+        Sigga Hannesdóttir is a graphic designer and visual artist based in Amsterdam, Netherlands.
+    </h1>
+</header>
+
+<main>
+
+    <!-- MAIN IMAGE + OVERLAY GALLERY -->
+
+    <div class="main-image" id="carousel">
+
+        <button class="arrow arrow-left"
+            onclick="previousImage()">‹</button>
+
+        <img id="displayImage"
+             src="Photoprint30x40.JPG"
+             alt="Selected image">
+
+        <button class="arrow arrow-right"
+            onclick="nextImage()">›</button>
+
+        <!-- FLOATING THUMBNAILS -->
+
+        <div class="gallery">
+
+            <img
+            src="IMG_6531.JPG"
+            data-large="IMG_6531.JPG"
+            data-title=""
+            class="active"
+            onclick="changeImage(0)"
+            alt="h">
+
+            <img
+            src="IMG_0963.JPG"
+            data-large="IMG_0963.JPG"
+            data-title="3"
+            onclick="changeImage(1)"
+            alt="i">
+
+            <img
+            src="garden.jpg"
+            data-large="garden.jpg"
+            data-title=""
+            onclick="changeImage(2)"
+            alt="t">
+
+            <img
+            src="Photoprint30x40.JPG"
+            data-large="Photoprint30x40.JPG"
+            data-title=""
+            onclick="changeImage(3)"
+            alt="h">
+
+            <img
+            src="couches.jpg"
+            data-large="couches.jpg"
+            data-title=""
+            onclick="changeImage(4)"
+            alt="e">
+
+            <img
+            src="chairs.jpg"
+            data-large="chairs.jpg"
+            data-title=""
+            onclick="changeImage(5)"
+            alt="r">
+
+            <img
+            src="girl.jpg"
+            data-large="girl.jpg"
+            data-title=""
+            onclick="changeImage(6)"
+            alt="e">
+
+            <img
+            src="IMG_0842.JPG"
+            data-large="IMG_0842.JPG"
+            data-title=""
+            onclick="changeImage(7)"
+            alt="!">
+			
+			
+
+        </div>
+
+    </div>
+
+    <!-- IMAGE TITLE -->
+
+    <h2 class="image-title" id="imageTitle">
+        for enquiries please contact me via siggahh9/at/gmail.com
+    </h2>
+
+</main>
+
+<script>
+
+// CAROUSEL SETTINGS
+
+let currentIndex = 0;
+
+const images = document.querySelectorAll(".gallery img");
+const displayImage = document.getElementById("displayImage");
+const imageTitle = document.getElementById("imageTitle");
+const carousel = document.getElementById("carousel");
+
+let autoplay;
+let fadeTimeout;
+
+// CHANGE IMAGE
+
+function changeImage(index) {
+
+    currentIndex = index;
+
+    const selected = images[currentIndex];
+
+    // Fade out
+
+    displayImage.style.opacity = 0;
+
+    clearTimeout(fadeTimeout);
+
+    fadeTimeout = setTimeout(() => {
+
+        displayImage.src = selected.dataset.large;
+        imageTitle.textContent = selected.dataset.title;
+
+        displayImage.style.opacity = 1;
+
+    }, 250);
+
+    // Update active thumbnail
+
+    images.forEach(img => {
+        img.classList.remove("active");
+    });
+
+    selected.classList.add("active");
+
+    // Restart autoplay timer
+
+    resetAutoplay();
+}
+
+// NEXT IMAGE
+
+function nextImage() {
+
+    currentIndex = (currentIndex + 1) % images.length;
+
+    changeImage(currentIndex);
+
+}
+
+// PREVIOUS IMAGE
+
+function previousImage() {
+
+    currentIndex =
+        (currentIndex - 1 + images.length) % images.length;
+
+    changeImage(currentIndex);
+
+}
+
+// AUTOMATIC SLIDESHOW
+
+function startAutoplay() {
+
+    stopAutoplay();
+
+    autoplay = setInterval(() => {
+        nextImage();
+    }, 5500);
+
+}
+
+function stopAutoplay() {
+
+    clearInterval(autoplay);
+
+}
+
+function resetAutoplay() {
+
+    stopAutoplay();
+    startAutoplay();
+
+}
+
+// PAUSE WHEN HOVERING
+
+carousel.addEventListener("mouseenter", stopAutoplay);
+
+carousel.addEventListener("mouseleave", startAutoplay);
+
+// START CAROUSEL
+
+startAutoplay();
+
+</script>
+
+</body>
+</html>
+
